@@ -115,6 +115,8 @@ function `generateForPendingScheduled`, *Time-driven*, *Week timer*, *Every Satu
   and `loadSignature_()` (Drive), then `buildEcf_()`.
 - `buildEcf_()` unzips the template with `Utilities.unzip`, passes the XML text to `fillEcfXml_()`,
   and re-zips the changed parts.
+- **Tests:** `node --test` runs [test/ecf.test.js](test/ecf.test.js) (parsing and the XML fill step, no Google
+  account needed). GitHub Actions runs it on every pull request and push to `main`.
 - `fillEcfXml_()` is pure string-in, string-out, so it can be tested in Node without Google:
   - `setCell_()` replaces existing template cells, keeping their styles
   - `tickCheckboxes_()` finds each checkbox's row from its anchor, then sets `checked` in its
