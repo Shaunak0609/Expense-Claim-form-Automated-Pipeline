@@ -48,8 +48,8 @@ const ECF = {
   approverPrintName: 'E45',
   approverSignDate: 'K45',
   firstRow: 14,               // purchase 1 → row 14 ... purchase 10 → row 23 (rows 24-28 stay blank)
-  // Column H (Project ID) isn't on the form, so it's left blank.
-  cols: { date: 'B', vendor: 'D', amount: 'E', rate: 'F', cad: 'G', category: 'I', event: 'J', description: 'L' },
+  // Project ID isn't on the form; every purchase row gets CONFIG.PROJECT_ID.
+  cols: { date: 'B', vendor: 'D', amount: 'E', rate: 'F', cad: 'G', projectId: 'H', category: 'I', event: 'J', description: 'L' },
   missingReceiptCol: 10,      // 0-based column K, where the checkboxes sit
   total: 'E29',
 
@@ -364,6 +364,8 @@ function fillEcfXml_(files, claim) {
     sheet = setCell_(sheet, c.vendor + r, p.vendor);
     sheet = setCell_(sheet, c.amount + r, p.amount);
     sheet = setCell_(sheet, c.rate + r, p.rate);
+    // String(): the column is currency-formatted, so a bare number would show as "$242,559.00".
+    if (CONFIG.PROJECT_ID) sheet = setCell_(sheet, c.projectId + r, String(CONFIG.PROJECT_ID));
     sheet = setCell_(sheet, c.category + r, p.category);
     sheet = setCell_(sheet, c.event + r, p.event);
     sheet = setCell_(sheet, c.description + r, p.description);

@@ -33,7 +33,8 @@ For each form response (one response = one claimant = one ECF):
 3. **Fills a copy of the ECF:**
    - Header: legal name, date, student #, email, design team, worktag
    - Purchase rows 1–10: date, vendor, amount, exchange rate, category, project/event, purpose
-     (the ECF has 15 rows but the form collects at most 10; the Project ID column is left blank)
+     (the ECF has 15 rows but the form collects at most 10)
+   - Project ID on every purchase row, from `PROJECT_ID` in `Config.gs`
    - Ticks the **Missing Receipt** checkbox on purchases marked "Yes"
    - Claimant box: print name, signature image from the form upload, and date
    - Team's designated approver box: print name, signature image, and date (set once in the config)
@@ -72,6 +73,7 @@ See [sample-output-10-purchases.xlsx](sample-output-10-purchases.xlsx) for an ex
      | `OUTPUT_FOLDER_ID` | ID from step 2 |
      | `TEAM_NAME` | Your design team's name |
      | `WORKTAG` | Your team's worktag, copied exactly from the ECF list (e.g. `PM016212 EDT-Smart City`) |
+     | `PROJECT_ID` | Project ID written on every purchase row, or `''` to leave the column blank |
      | `APPROVER_SIGNATURE_FILE_ID` | ID from step 3, or `''` to leave it out |
      | `APPROVER_NAME` | Team's designated approver, or `''` |
 

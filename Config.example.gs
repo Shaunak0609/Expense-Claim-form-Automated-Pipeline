@@ -17,6 +17,9 @@ const CONFIG = {
   TEAM_NAME: '',
   WORKTAG: '',  // e.g. 'PM016212 EDT-Smart City' (exact text from the ECF list)
 
+  // Written in the Project ID column of every purchase row. Leave '' to leave the column blank.
+  PROJECT_ID: '242559_Sustaingineering',
+
   // Drive file ID of the team's designated approver signature (PNG/JPG), added to every ECF.
   // Leave '' to leave the approver box empty.
   APPROVER_SIGNATURE_FILE_ID: '',
